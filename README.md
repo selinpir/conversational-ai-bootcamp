@@ -4,34 +4,15 @@ satış, iade ve stok güncelleme işlemleri yapılabilen yapay zekâ destekli m
 > <img width="557" height="768" alt="telegram" src="https://github.com/user-attachments/assets/e10b0af9-f0ac-4d39-85d8-400494c25890" />
 
 ### Ödev 3 | Odoo ERP RAG Assistant
+Tech İstanbul Chatbot ve Konuşma AI Geliştirme Bootcamp kapsamında geliştirilen bu proje, Odoo ERP 19.0 satın alma süreçleri hakkında kaynaklara dayalı Türkçe yanıtlar üreten bir RAG chatbot uygulamasıdır.
 
-Tech İstanbul Chatbot ve Konuşma AI Geliştirme Bootcamp kapsamında geliştirilen, **Odoo ERP 19.0** satın alma süreçleri hakkında kaynaklara dayalı Türkçe yanıtlar üreten RAG chatbot projesidir.
+Projede workflow otomasyonu ve chatbot yapısı için n8n, yerel dil modeli olarak Ollama (`qwen3.5:4b`), metinlerin vektörel temsili için `bge-m3` embedding modeli ve vektör veritabanı olarak Supabase + pgvector kullanılmıştır. RAG mimarisi sayesinde kullanıcı sorularına yanıt üretmeden önce ilgili dokümanlar üzerinde anlamsal arama yapılmaktadır.
 
-#### Kullanılan Teknolojiler
-- **n8n:** Workflow otomasyonu ve chatbot
-- **Ollama:** Yerel LLM (`qwen3.5:4b`)
-- **Embedding:** `bge-m3`
-- **Supabase + pgvector:** Vektör veritabanı
-- **RAG:** Doküman tabanlı anlamsal arama
+Bilgi tabanı, Odoo'nun dört resmî dokümanından hazırlanan Türkçe içeriklerden oluşmaktadır. Bu içerikler teklif talepleri (RFQ), satın alma siparişleri (PO), mal kabul işlemleri, tedarikçi faturaları ve üçlü eşleştirme süreçlerini kapsamaktadır.
 
-#### Proje Kapsamı
-Odoo'nun dört resmî dokümanından hazırlanan Türkçe içerikler kullanılmıştır:
+Proje, Document Indexing ve RAG Chatbot olmak üzere iki ayrı n8n workflow'undan oluşmaktadır. Document Indexing, dokümanların işlenerek vektör veritabanına aktarılmasını sağlarken RAG Chatbot, kullanıcı sorularıyla ilişkili doküman parçalarını getirerek kaynak bağlantılarıyla birlikte yanıt oluşturmaktadır. Bilgi tabanında bulunmayan konularda ise chatbotun bilgi uydurmaması hedeflenmiştir.
 
-- Teklif talepleri (RFQ)
-- Satın alma siparişleri (PO)
-- Mal kabul işlemleri
-- Tedarikçi faturaları ve üçlü eşleştirme
-
-Proje iki n8n workflow'undan oluşur: **Document Indexing** ve **RAG Chatbot**.
-
-Chatbot, ilgili doküman parçalarını getirerek kaynak bağlantılarıyla yanıt oluşturur. Bilgi tabanında bulunmayan sorularda bilgi uydurmaması hedeflenmiştir.
-
-#### Kaynak ve Lisans
-Dokümantasyon: https://www.odoo.com/documentation/19.0/
-
-Odoo dokümantasyonundan uyarlanan içerikler **CC BY-SA 4.0** lisansı kapsamında kullanılmıştır.
-
-**Not:** Bu proje bağımsız, ticari olmayan bir eğitim çalışmasıdır. Odoo S.A. ile resmî bağlantısı bulunmamaktadır.
+Projede kullanılan içerikler [Odoo 19.0 resmî dokümantasyonundan](https://www.odoo.com/documentation/19.0/) uyarlanmış olup CC BY-SA 4.0 lisansı kapsamında kullanılmıştır. Bu proje, Odoo S.A. ile resmî bağlantısı bulunmayan, bağımsız ve ticari olmayan bir eğitim çalışmasıdır.
 
 > <img width="946" height="628" alt="02_chatbot_kaynakli_giris" src="https://github.com/user-attachments/assets/ed7472a9-4783-4908-b80b-6df7351f27cd" />
 
