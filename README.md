@@ -59,8 +59,7 @@ flowchart LR
     C -. Kaynaklı bilgi .-> E[RAG bilgi tabanı] --> F[Chatbot]
 ```
 
-![Müşteri havuzu](images/04-customer-pool.png)
-![Bağımsız işletme adayı](images/04-customer-pool-result.png)
+[Müşteri havuzu ve bağımsız işletme adayı (PDF)](04-regional-business-discovery/Odev4_Musteri_HavuzuSS.pdf)
 
 [Proje dosyaları](04-regional-business-discovery/)
 
