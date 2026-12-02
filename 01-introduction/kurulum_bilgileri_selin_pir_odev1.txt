@@ -1,0 +1,13 @@
+TECH ISTANBUL – CHATBOT VE KONUŞMA AI GELİŞTİRME BOOTCAMP
+1. HAFTA ÖDEVİ – n8n KURULUM BİLGİLERİ
+
+Öğrenci: Selin Pir
+
+KURULUM
+- Kurulum ortamı: Lokal (kişisel bilgisayar)
+- Kullanılan cihaz: MacBook Air (Apple M4)
+- İşletim sistemi: macOS
+- Kurulum yöntemi: Docker Desktop / Docker komut satırı (self-hosted)
+- Ücretlendirme: Ücretsiz
+- n8n sürümü: 2.45.6
+- Yerel erişim adresi: http://localhost:5678
