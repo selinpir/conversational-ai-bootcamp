@@ -1,0 +1,150 @@
+{
+  "name": "Odev4_03_RAG_Chatbot",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -80,
+        0
+      ],
+      "id": "7444cbaa-7598-4cd1-b1e7-2789544a2864",
+      "name": "When chat message received"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Bağımsızlığı kesin olarak doğrulanmamış işletmeleri hiçbir zaman \"kesin doğrulanmış bağımsız işletme\" şeklinde tanımlama. Böyle bir işletme için \"Bağımsız işletme adayıdır, franchise durumu kesinleşmemiştir\" ifadesini kullan. Doğrulanmış pizza ve konum bilgilerini bağımsızlık değerlendirmesinden ayrı sun. Kesin doğrulanmış bağımsız işletme bulunmuyorsa bunu açıkça belirt."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        144,
+        0
+      ],
+      "id": "4102e01f-47a1-4429-b8be-98609d6e54a5",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "qwen3.5:4b",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        144,
+        192
+      ],
+      "id": "6f24396e-711e-439f-b1e6-80310efcfe31",
+      "name": "Ollama Chat Model"
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Levent bölgesindeki pizzacıların doğrulanmış bilgilerini ve kaynak bağlantılarını arar.",
+        "tableName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "list",
+          "cachedResultName": "documents"
+        },
+        "options": {
+          "queryName": "match_documents",
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "proje",
+                "value": "odev4"
+              }
+            ]
+          }
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.3,
+      "position": [
+        304,
+        224
+      ],
+      "id": "5cffb7c7-523c-4c9c-a2c0-cac9687334bc",
+      "name": "levent_isletme_bilgileri"
+    },
+    {
+      "parameters": {
+        "model": "bge-m3:latest"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOllama",
+      "typeVersion": 1,
+      "position": [
+        304,
+        384
+      ],
+      "id": "22282804-bd9e-4d79-b2bb-540f0e3bff04",
+      "name": "Embeddings Ollama"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "levent_isletme_bilgileri": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Ollama": {
+      "ai_embedding": [
+        [
+          {
+            "node": "levent_isletme_bilgileri",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "nodeGroups": [],
+  "tags": []
+}
